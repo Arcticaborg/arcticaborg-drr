@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анализ DRR т/х «Арктикаборг» (2019–2026) — Персонал, Топливо, Вода</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #eef2f6;
+      color: #0f2942;
+      overflow-x: hidden;
+    }
+    .slide {
+      display: none;
+      animation: fadeSlide 0.28s ease-out;
+    }
+    .slide.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, #07192b 0%, #0d2b47 52%, #114065 100%);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .nav-dot {
+      transition: all 0.2s ease;
+    }
+    .nav-dot.active {
+      width: 24px;
+      background: #0284c7;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .slide { display: block !important; page-break-after: always; animation: none !important; }
+      .slide-shell { box-shadow: none !important; border: none !important; margin: 0 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header Bar -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[#0d2b47] text-white flex items-center justify-center shrink-0">
+          <i data-lucide="ship" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-[#0f2942] truncate">ARCTICABORG · Анализ DRR</div>
+          <div class="text-[11px] text-slate-500 truncate">24.10.2019 — 18.12.2026 · IMO 9184976</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="slideSelect" aria-label="Выбор слайда"
+          class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 max-w-[165px] sm:max-w-xs">
+          <option value="0">1. Обложка и KPI</option>
+          <option value="1">2. Персонал по годам</option>
+          <option value="2">3. Пики и нагрузка FROG</option>
+          <option value="3">4. Топливо (MGO)</option>
+          <option value="4">5. Пресная вода (FW)</option>
+          <option value="5">6. Помесячная сезонность</option>
+          <option value="6">7. Сводная таблица</option>
+          <option value="7">8. Доки, аудит и выводы</option>
+        </select>
+        <button id="btnPrint" type="button" title="Печать / Сохранить в PDF"
+          class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">PDF / Печать</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- SLIDE 1: COVER & KPI SUMMARY -->
+    <section class="slide active slide-shell rounded-2xl overflow-hidden shadow-lg hero-bg text-white relative">
+      <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,470 C240,400 420,540 700,450 C960,370 1080,460 1200,420 L1200,600 L0,600 Z" fill="#38bdf8"/>
+        <path d="M0,520 C300,470 500,580 820,500 C1020,450 1120,520 1200,490 L1200,600 L0,600 Z" fill="#0ea5e9"/>
+        <circle cx="1040" cy="110" r="160" fill="none" stroke="#7dd3fc" stroke-width="1"/>
+        <circle cx="1040" cy="110" r="220" fill="none" stroke="#7dd3fc" stroke-width="0.6"/>
+      </svg>
+
+      <div class="relative z-10 p-6 sm:p-10 lg:p-12">
+        <div class="flex flex-wrap items-center gap-2 mb-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-xs font-semibold">
+            <i data-lucide="anchor" class="w-3.5 h-3.5"></i> IMO 9184976 · MMSI 273210620
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-slate-200 text-xs font-medium">
+            2 652 файла XLSX → 2 516 уникальных DRR-дней
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight max-w-4xl">
+          Операционный анализ т/х «Арктикаборг»
+        </h1>
+        <p class="mt-3 text-slate-200 text-sm sm:text-lg max-w-3xl leading-relaxed">
+          Перевезённый персонал на платформы «Беркут» и «Орлан», расход и пополнение судового топлива (MGO) и пресной воды (FW) за период <strong class="text-white">24 октября 2019 — 18 декабря 2026</strong>.
+        </p>
+
+        <!-- 4 KPI Cards -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-5 hover:bg-white/15 transition">
+            <div class="flex items-center justify-between text-sky-300 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Персонал (оффшор)</span>
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl font-extrabold tabular-nums">30 850</div>
+            <div class="mt-1.5 text-xs text-slate-300">1 485 подходов · 885 дн. · ~5 142+ подъёмов FROG</div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-5 hover:bg-white/15 transition">
+            <div class="flex items-center justify-between text-amber-300 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Топливо MGO (расход)</span>
+              <i data-lucide="fuel" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl font-extrabold tabular-nums">6 981,8 т</div>
+            <div class="mt-1.5 text-xs text-slate-300">Среднее 2,80 т/сут · ROB кон.: 58,5 т</div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-5 hover:bg-white/15 transition">
+            <div class="flex items-center justify-between text-teal-300 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Пресная вода FW</span>
+              <i data-lucide="droplets" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl font-extrabold tabular-nums">6 706,7 т</div>
+            <div class="mt-1.5 text-xs text-slate-300">Среднее 2,67 т/сут · ROB кон.: 5 т</div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-5 hover:bg-white/15 transition">
+            <div class="flex items-center justify-between text-indigo-300 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Пройденная дистанция</span>
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl font-extrabold tabular-nums">41 305 NM</div>
+            <div class="mt-1.5 text-xs text-slate-300">Средний экипаж: 12,8 чел.</div>
+          </div>
+        </div>
+
+        <!-- Secondary highlight strip -->
+        <div class="mt-6 pt-5 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+          <div>
+            <span class="text-slate-400 block">Платформа «Беркут»</span>
+            <span class="font-bold text-indigo-200 tabular-nums">18 089 чел. (58,6%)</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Платформа «Орлан»</span>
+            <span class="font-bold text-sky-200 tabular-nums">12 687 чел. (41,1%)</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Бункеровка MGO (очищ.)</span>
+            <span class="font-bold text-amber-200 tabular-nums">6 690,18 т</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Приём воды FW (очищ.)</span>
+            <span class="font-bold text-teal-200 tabular-nums">5 971 т</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PERSONNEL BY YEAR & PLATFORM -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-600">Слайд 2 из 8 · Персонал</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0f2942] mt-0.5">Перевезённый персонал по годам и платформам</h2>
+        </div>
+        <div class="inline-flex rounded-lg bg-slate-100 p-1 self-start sm:self-auto" role="group" aria-label="Фильтр платформы">
+          <button data-plat="all" class="plat-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-[#0f2942] shadow-sm transition">Все платформы</button>
+          <button data-plat="berkut" class="plat-btn px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-[#0f2942] transition">Беркут</button>
+          <button data-plat="orlan" class="plat-btn px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-[#0f2942] transition">Орлан</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-semibold text-slate-700" id="paxBarTitle">Трансферы с/на платформы (Беркут + Орлан)</h3>
+            <span class="text-xs text-slate-500">чел. (посадка + высадка)</span>
+          </div>
+          <div class="relative h-72 sm:h-80">
+            <canvas id="chartPaxYear"></canvas>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex-1">
+            <h3 class="text-sm font-semibold text-slate-700 mb-2">Распределение по платформам</h3>
+            <div class="relative h-48">
+              <canvas id="chartPaxPie"></canvas>
+            </div>
+            <div class="mt-3 space-y-1.5 text-xs">
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>Беркут</span><span class="font-semibold tabular-nums">18 089 (58,6%)</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Орлан</span><span class="font-semibold tabular-nums">12 687 (41,1%)</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>Прочие / н/д</span><span class="font-semibold tabular-nums">74 (0,2%)</span></div>
+            </div>
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs text-slate-700">
+            <div class="font-semibold text-sky-900 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i> Баланс направлений (проверка полноты)
+            </div>
+            <div class="grid grid-cols-2 gap-2 tabular-nums">
+              <div class="bg-white rounded-lg p-2 border border-sky-100">
+                <div class="text-slate-500">На платформу</div>
+                <div class="text-base font-bold text-[#0f2942]">15 255</div>
+              </div>
+              <div class="bg-white rounded-lg p-2 border border-sky-100">
+                <div class="text-slate-500">С платформы</div>
+                <div class="text-base font-bold text-[#0f2942]">15 595</div>
+              </div>
+            </div>
+            <p class="mt-2 text-[11px] text-slate-600">Разница всего 2,2% — подтверждает отсутствие систематических дублей при парсинге. <strong>Пиковый год:</strong> 2021 (6 219 чел.).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PEAK DAYS & FROG OPS -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="mb-5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Слайд 3 из 8 · Интенсивность</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#0f2942] mt-0.5">Пиковые дни трансфера и активность FROG-операций</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-semibold text-slate-700">Топ-10 пиковых суток (чел. за день)</h3>
+            <span class="text-xs text-slate-500">рекорд: 162 чел./сут</span>
+          </div>
+          <div class="relative h-72 sm:h-80">
+            <canvas id="chartTopDays"></canvas>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-sm font-semibold text-slate-700">
+              Подходы (сессии) и расчёт нагрузки 6-местного FROG
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+                  <tr>
+                    <th class="px-2.5 py-2 font-semibold">Год</th>
+                    <th class="px-2.5 py-2 font-semibold text-right">Дней</th>
+                    <th class="px-2.5 py-2 font-semibold text-right" title="Количество строк FROG ops. / Фроговые операции в DRR">Подходов*</th>
+                    <th class="px-2.5 py-2 font-semibold text-right">Чел.</th>
+                    <th class="px-2.5 py-2 font-semibold text-right">Чел./дн.</th>
+                    <th class="px-2.5 py-2 font-semibold text-right" title="Минимум подъёмов при 100% загрузке 6-местной корзины">Подъём.†</th>
+                    <th class="px-2.5 py-2 font-semibold text-right" title="Расчётное время ожидания при 12–15 мин на 1 подъём">Часы†</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyFrog" class="divide-y divide-slate-100 tabular-nums"></tbody>
+              </table>
+            </div>
+            <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500 leading-snug">
+              * <strong>Подходы</strong> — строки <code>FROG ops.</code> / «Фроговые операции» в DRR (не число подъёмов корзины).
+              † <strong>Подъёмы и часы</strong> — нижняя расчётная оценка для 6-местного FROG (при 100% загрузке и <strong>12–15 мин</strong> на 1 подъём); с учётом неполных последних корзин реальные затраты выше на ~15–25%.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 text-center tabular-nums">
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase">На 1 подход</div>
+              <div class="text-sm font-bold text-[#0f2942] mt-0.5">42–52 мин</div>
+              <div class="text-[10px] text-slate-500">~3,5 подъёма</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase">Пик (162 чел.)</div>
+              <div class="text-sm font-bold text-[#0f2942] mt-0.5">5,4–6,8 ч</div>
+              <div class="text-[10px] text-slate-500">≥ 27 подъёмов</div>
+            </div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-2.5">
+              <div class="text-[10px] font-semibold text-indigo-700 uppercase">Всего 2019–26</div>
+              <div class="text-sm font-bold text-indigo-900 mt-0.5">~1 028–1 286 ч</div>
+              <div class="text-[10px] text-indigo-700">42,9–53,6 сут</div>
+            </div>
+          </div>
+
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-indigo-900">Наблюдение:</strong> В 2026 году несмотря на доковые ремонты (34 дня в апреле–мае и 33 дня с ноября), средняя интенсивность трансферов выросла до <strong>46,9 чел. на 1 день трансфера</strong> — максимум среди основных рабочих лет (2020–2026); в неполном 2019 г. выборка составила всего 13 дней (48,2 чел./дн.). В 2025 году учёт неполный из-за пропуска отчётов с 13.06 по 17.09.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: FUEL (MGO) -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Слайд 4 из 8 · Топливо</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0f2942] mt-0.5">Расход и бункеровка судового топлива (MGO)</h2>
+        </div>
+        <div class="inline-flex rounded-lg bg-slate-100 p-1 self-start sm:self-auto" role="group" aria-label="Режим бункеровки MGO">
+          <button data-mgo="dedup" class="mgo-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-[#0f2942] shadow-sm transition">Бункеровка очищ.</button>
+          <button data-mgo="raw" class="mgo-btn px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-[#0f2942] transition">Сырая сумма</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-semibold text-slate-700">Годовой расход, бункеровка (т) и среднесуточный расход (т/сут)</h3>
+            <span class="text-xs text-slate-500">2019–2026</span>
+          </div>
+          <div class="relative h-72 sm:h-80">
+            <canvas id="chartMgoYear"></canvas>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+              <div class="text-[11px] font-semibold text-amber-700 uppercase">Всего расход</div>
+              <div class="text-xl font-extrabold text-[#0f2942] tabular-nums mt-0.5">6 981,8 т</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">2,80 т/сут</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Бункеровка</div>
+              <div class="text-xl font-extrabold text-[#0f2942] tabular-nums mt-0.5" id="mgoLoadKpi">6 690,2 т</div>
+              <div class="text-[11px] text-slate-600 mt-0.5" id="mgoLoadSub">без 2 дублей</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Средний ROB</div>
+              <div class="text-xl font-extrabold text-[#0f2942] tabular-nums mt-0.5">102,9 т</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">запас на борту</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">ROB на 18.12.26</div>
+              <div class="text-xl font-extrabold text-[#0f2942] tabular-nums mt-0.5">58,5 т</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">п. Чжоушань</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex-1">
+            <h3 class="text-sm font-semibold text-slate-700 mb-2">Пройденная дистанция (морские мили, NM)</h3>
+            <div class="relative h-40">
+              <canvas id="chartDistYear"></canvas>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Пики дистанции в <strong>2023 (16 423,5 NM)</strong> и <strong>2026 (10 197,4 NM)</strong> связаны с переходами на судоремонтные заводы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: FRESH WATER (FW) -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Слайд 5 из 8 · Водоснабжение</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0f2942] mt-0.5">Расход и пополнение пресной воды (FW)</h2>
+        </div>
+        <div class="inline-flex rounded-lg bg-slate-100 p-1 self-start sm:self-auto" role="group" aria-label="Режим приёма воды">
+          <button data-fw="dedup" class="fw-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-[#0f2942] shadow-sm transition">Приём очищ.</button>
+          <button data-fw="raw" class="fw-btn px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-[#0f2942] transition">Сырая сумма</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-semibold text-slate-700">Годовой расход, приём (т) и среднесуточный расход (т/сут)</h3>
+            <span class="text-xs text-slate-500">2019–2026</span>
+          </div>
+          <div class="relative h-72 sm:h-80">
+            <canvas id="chartFwYear"></canvas>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-teal-50 border border-teal-200 rounded-xl p-3.5">
+              <div class="text-[11px] font-semibold text-teal-700 uppercase">Всего расход</div>
+              <div class="text-xl font-extrabold text-[#0f2942] tabular-nums mt-0.5">6 706,7 т</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">2,67 т/сут</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Приём воды</div>
+              <div class="text-xl font-extrabold text-[#0f2942] tabular-nums mt-0.5" id="fwLoadKpi">5 971 т</div>
+              <div class="text-[11px] text-slate-600 mt-0.5" id="fwLoadSub">без 30 дублей</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase">Средний ROB</div>
+              <div class="text-xl font-extrabold text-[#0f2942] tabular-nums mt-0.5">32,2 т</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">запас пресной воды</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
+              <div class="text-[11px] font-semibold text-rose-700 uppercase">ROB на 18.12.26</div>
+              <div class="text-xl font-extrabold text-rose-700 tabular-nums mt-0.5">5,0 т</div>
+              <div class="text-[11px] text-rose-600 mt-0.5">низкий остаток</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-2 leading-relaxed">
+            <p><strong class="text-[#0f2942]">Тренд расхода:</strong> В 2020–2022 гг. расход стабильно держался около <strong>2,8–2,9 т/сут</strong>. В 2024–2026 гг. снизился до <strong>2,1–2,3 т/сут</strong>.</p>
+            <p><strong class="text-[#0f2942]">Аномалия ноября 2023:</strong> Зафиксирован расход <strong>242 т</strong> (<strong>10,08 т/сут</strong>) — слив/обновление танков после дока Changxindao Shipyard.</p>
+            <p><strong class="text-[#0f2942]">Важно:</strong> На 18 декабря 2026 г. остаток пресной воды составляет всего <strong>5 т</strong> (при расходе ~2,6 т/сут) — требуется контроль пополнения.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: MONTHLY SEASONALITY -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-600">Слайд 6 из 8 · Сезонность</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0f2942] mt-0.5">Помесячная динамика (2019–2026)</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="monthMetric" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:ring-2 focus:ring-sky-500">
+            <option value="pax">Персонал (чел.)</option>
+            <option value="mgo">Расход MGO (т)</option>
+            <option value="fw">Расход FW (т)</option>
+            <option value="dist">Дистанция (NM)</option>
+          </select>
+          <select id="monthYear" class="text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:ring-2 focus:ring-sky-500">
+            <option value="all">Все месяцы (2019–2026)</option>
+            <option value="2020">2020 год</option>
+            <option value="2021">2021 год</option>
+            <option value="2022">2022 год</option>
+            <option value="2023">2023 год</option>
+            <option value="2024">2024 год</option>
+            <option value="2025">2025 год</option>
+            <option value="2026">2026 год</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+        <div class="relative h-80 sm:h-96">
+          <canvas id="chartMonthly"></canvas>
+        </div>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <span class="font-semibold text-[#0f2942] block">Пиковый месяц (персонал)</span>
+          Январь 2020: <strong class="tabular-nums">1 236 чел.</strong> (Беркут 676, Орлан 560)
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3">
+          <span class="font-semibold text-[#0f2942] block">Пиковый месяц (MGO)</span>
+          Март 2020: <strong class="tabular-nums">213,4 т</strong> (6,88 т/сут)
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3">
+          <span class="font-semibold text-amber-900 block">Пропуск отчётов</span>
+          <strong>14.06.2025 — 16.09.2025</strong> (95 дней без DRR)
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: FULL YEARLY SUMMARY TABLE -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-600">Слайд 7 из 8 · Сводка</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0f2942] mt-0.5">Сводная таблица показателей по годам</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Нажмите на заголовок любого столбца для сортировки. Все значения очищены от шаблонных дублей.</p>
+        </div>
+        <button id="btnExportCsv" type="button"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#0d2b47] hover:bg-[#163f66] text-white px-3.5 py-2 rounded-lg transition self-start sm:self-auto">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Скачать CSV
+        </button>
+      </div>
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left" id="summaryTable">
+            <thead class="bg-slate-100 text-slate-600 text-[11px] uppercase select-none">
+              <tr>
+                <th data-sort="year" class="px-3 py-3 font-semibold cursor-pointer hover:bg-slate-200">Год ↕</th>
+                <th data-sort="days" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">Дней ↕</th>
+                <th data-sort="pax_total" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">Персонал ↕</th>
+                <th data-sort="berkut" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">Беркут ↕</th>
+                <th data-sort="orlan" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">Орлан ↕</th>
+                <th data-sort="frog" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200" title="Количество подходов (сессий) FROG в DRR">Подходы ↕</th>
+                <th data-sort="mgo_cons" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">MGO (т) ↕</th>
+                <th data-sort="mgo_pd" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">т/сут ↕</th>
+                <th data-sort="mgo_load" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">Бунк. (т) ↕</th>
+                <th data-sort="fw_cons" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">FW (т) ↕</th>
+                <th data-sort="fw_pd" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">FW/сут ↕</th>
+                <th data-sort="dist" class="px-3 py-3 font-semibold text-right cursor-pointer hover:bg-slate-200">Мили ↕</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySummary" class="divide-y divide-slate-100 tabular-nums"></tbody>
+            <tfoot class="bg-slate-100 font-bold text-[#0f2942] tabular-nums border-t-2 border-slate-300">
+              <tr>
+                <td class="px-3 py-3">ИТОГО</td>
+                <td class="px-3 py-3 text-right">2 516</td>
+                <td class="px-3 py-3 text-right">30 850</td>
+                <td class="px-3 py-3 text-right">18 089</td>
+                <td class="px-3 py-3 text-right">12 687</td>
+                <td class="px-3 py-3 text-right">1 485</td>
+                <td class="px-3 py-3 text-right">6 981,77</td>
+                <td class="px-3 py-3 text-right">2,80</td>
+                <td class="px-3 py-3 text-right">6 690,18</td>
+                <td class="px-3 py-3 text-right">6 706,7</td>
+                <td class="px-3 py-3 text-right">2,67</td>
+                <td class="px-3 py-3 text-right">41 305,4</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <p class="mt-3 text-[11px] text-slate-500">
+        * 2019 год: неполный (с 24.10.2019, 69 дн.). 2025 год: отсутствует период 14.06–16.09 (270 дн.). 2026 год: по 18.12.2026 (351 дн.). Колонка «Прочие / н/д» по персоналу составляет 74 чел. (2020: 49, 2026: 25).
+      </p>
+    </section>
+
+    <!-- SLIDE 8: DRYDOCKS, DATA QUALITY & TAKEAWAYS -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="mb-5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Слайд 8 из 8 · Аудит и выводы</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#0f2942] mt-0.5">Доковые периоды, качество данных и ключевые выводы</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Drydocks & Low fuel periods -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <h3 class="text-sm font-bold text-[#0f2942] mb-3 flex items-center gap-2">
+            <i data-lucide="wrench" class="w-4 h-4 text-amber-600"></i> Стоянки в доке и береговое питание (MGO ≤ 0,35 т/сут)
+          </h3>
+          <div class="space-y-3">
+            <div class="bg-white border border-slate-200 rounded-lg p-3.5 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-semibold text-sm text-[#0f2942]">Changxindao Shipyard</div>
+                <div class="text-xs text-slate-500 mt-0.5">13.10.2023 — 30.10.2023</div>
+              </div>
+              <div class="text-right tabular-nums shrink-0">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-semibold">18 дн.</span>
+                <div class="text-[11px] text-slate-500 mt-1">0,80 т MGO</div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-3.5 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-semibold text-sm text-[#0f2942]">ДОК №82</div>
+                <div class="text-xs text-slate-500 mt-0.5">11.04.2026 — 14.05.2026</div>
+              </div>
+              <div class="text-right tabular-nums shrink-0">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-semibold">34 дн.</span>
+                <div class="text-[11px] text-slate-500 mt-1">2,09 т MGO</div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-3.5 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-semibold text-sm text-[#0f2942]">п. Чжоушань (Китай)</div>
+                <div class="text-xs text-slate-500 mt-0.5">16.11.2026 — 18.12.2026 (текущая)</div>
+              </div>
+              <div class="text-right tabular-nums shrink-0">
+                <span class="inline-block px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-xs font-semibold">33 дн.</span>
+                <div class="text-[11px] text-slate-500 mt-1">2,24 т MGO</div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-sm font-bold text-[#0f2942] mt-5 mb-2 flex items-center gap-2">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-sky-600"></i> Основные операционные выводы
+          </h3>
+          <ul class="text-xs text-slate-700 space-y-2 list-disc pl-4 leading-relaxed">
+            <li><strong>Основной поток:</strong> 58,6% всех трансферов приходится на «Беркут», 41,1% — на «Орлан», однако в 2026 г. «Орлан» впервые обошёл «Беркут» (1 676 против 1 440).</li>
+            <li><strong>Топливная эффективность:</strong> Среднесуточный расход MGO снизился с <strong>3,87 т/сут (2020)</strong> до <strong>1,47 т/сут (2026)</strong> за счёт меньшего числа рейсов и длительного берегового питания в доках.</li>
+            <li><strong>Вода:</strong> Остаток FW на 18.12.2026 составляет <strong>5 т</strong> — минимальный уровень перед выходом/пополнением.</li>
+          </ul>
+        </div>
+
+        <!-- Data quality audit -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <h3 class="text-sm font-bold text-[#0f2942] mb-3 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-teal-600"></i> Аудит и очистка архива DRR
+          </h3>
+          <div class="space-y-2.5 text-xs text-slate-700">
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+              <div><strong>550 шаблонных строк очищено:</strong> в двуязычных отчётах 2024–2026 гг. правая английская колонка содержала старую копию <code>Disembarked 5 pax / Embarked 6 pax</code> — данные взяты строго из левой русской колонки.</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+              <div><strong>4 файла с опечаткой года:</strong> <code>01–05.09.202.xlsx</code> автоматически привязаны к <strong>сентябрю 2021 г.</strong></div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+              <div><strong>Дедупликация приёмов:</strong> исключено <strong>2</strong> повторяющихся значения бункеровки MGO и <strong>30</strong> повторов приёма пресной воды FW (не очищенных в шаблоне на следующий день).</div>
+            </div>
+            <div class="bg-white border border-amber-200 rounded-lg p-3 flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+              <div><strong>Пробел архива (95 дн.):</strong> отсутствуют суточные отчёты за период <strong>14.06.2025 — 16.09.2025</strong> (в папке между <code>2025-06-13</code> и <code>2025-09-17</code>).</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-start gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-slate-400 mt-1.5 shrink-0"></span>
+              <div><strong>Грузовые танки:</strong> ячейки выгрузки грузового топлива и буровой воды (<code>OrlanFuel</code>, <code>BerkutFuel</code>, <code>DrillW</code>, <code>CargoFW</code>) во всех проверенных отчётах равны 0.</div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] text-slate-500 flex justify-between">
+            <span>Источник: C:\Users\Арктикаборг\Desktop\DRR</span>
+            <span>Собрано: 18.12.2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="no-print sticky bottom-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <button id="btnPrev" type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i> Назад
+      </button>
+
+      <div class="flex flex-col items-center gap-1">
+        <div class="flex items-center gap-1.5" id="navDots" aria-label="Индикатор слайдов"></div>
+        <div class="text-[11px] text-slate-500">
+          Слайд <span id="slideNum" class="font-semibold text-slate-800">1</span> / 8
+          <span class="hidden md:inline"> · стрелки ← → на клавиатуре</span>
+        </div>
+      </div>
+
+      <button id="btnNext" type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0d2b47] text-white hover:bg-[#163f66] disabled:opacity-40 disabled:cursor-not-allowed transition">
+        Далее <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+
+<script>
+// Exact verified data from _drr_summary.json (generated 2026-12-18 17:17:20)
+const YEARLY = [
+  { year: '2019', days: 69,  pax_total: 626,  berkut: 348,  orlan: 278,  frog: 16,  tdays: 13,  mgo_cons: 263.49,  mgo_pd: 3.82, mgo_load: 139.45,  mgo_load_raw: 139.45,  fw_cons: 196,   fw_pd: 2.84, fw_load: 170,  fw_load_raw: 180,  dist: 1835.2 },
+  { year: '2020', days: 365, pax_total: 5279, berkut: 3029, orlan: 2201, frog: 270, tdays: 190, mgo_cons: 1411.55, mgo_pd: 3.87, mgo_load: 1439.33, mgo_load_raw: 1527.73, fw_cons: 1057,  fw_pd: 2.90, fw_load: 938,  fw_load_raw: 988,  dist: 2508.9 },
+  { year: '2021', days: 365, pax_total: 6219, berkut: 4082, orlan: 2137, frog: 311, tdays: 186, mgo_cons: 1169.20, mgo_pd: 3.20, mgo_load: 1088.60, mgo_load_raw: 1088.60, fw_cons: 1033,  fw_pd: 2.83, fw_load: 1030, fw_load_raw: 1040, dist: 1653.1 },
+  { year: '2022', days: 365, pax_total: 5396, berkut: 3294, orlan: 2102, frog: 245, tdays: 141, mgo_cons: 1072.99, mgo_pd: 2.94, mgo_load: 1118.71, mgo_load_raw: 1118.71, fw_cons: 1062,  fw_pd: 2.91, fw_load: 990,  fw_load_raw: 1050, dist: 5557.5 },
+  { year: '2023', days: 365, pax_total: 3737, berkut: 2071, orlan: 1666, frog: 219, tdays: 118, mgo_cons: 1058.60, mgo_pd: 3.07, mgo_load: 1019.52, mgo_load_raw: 1019.52, fw_cons: 1168,  fw_pd: 3.25, fw_load: 872,  fw_load_raw: 922,  dist: 16423.5 },
+  { year: '2024', days: 366, pax_total: 4715, berkut: 2941, orlan: 1774, frog: 221, tdays: 119, mgo_cons: 1001.48, mgo_pd: 2.74, mgo_load: 909.97,  mgo_load_raw: 909.97,  fw_cons: 856,   fw_pd: 2.34, fw_load: 769,  fw_load_raw: 859,  dist: 2662.4 },
+  { year: '2025', days: 270, pax_total: 1737, berkut: 884,  orlan: 853,  frog: 84,  tdays: 51,  mgo_cons: 488.57,  mgo_pd: 1.81, mgo_load: 419.74,  mgo_load_raw: 419.74,  fw_cons: 588,   fw_pd: 2.18, fw_load: 714,  fw_load_raw: 714,  dist: 467.4 },
+  { year: '2026', days: 351, pax_total: 3141, berkut: 1440, orlan: 1676, frog: 119, tdays: 67,  mgo_cons: 515.89,  mgo_pd: 1.47, mgo_load: 554.88,  mgo_load_raw: 654.88,  fw_cons: 746.7, fw_pd: 2.13, fw_load: 488,  fw_load_raw: 596,  dist: 10197.4 }
+];
+
+const TOP_DAYS = [
+  { date: '2020-01-16', total: 162, berkut: 77, orlan: 85 },
+  { date: '2021-11-29', total: 162, berkut: 144, orlan: 18 },
+  { date: '2021-11-15', total: 136, berkut: 75, orlan: 61 },
+  { date: '2021-12-01', total: 133, berkut: 51, orlan: 82 },
+  { date: '2021-08-03', total: 129, berkut: 126, orlan: 3 },
+  { date: '2024-07-27', total: 116, berkut: 49, orlan: 67 },
+  { date: '2021-12-19', total: 104, berkut: 80, orlan: 24 },
+  { date: '2020-01-10', total: 99,  berkut: 99, orlan: 0 },
+  { date: '2022-08-23', total: 99,  berkut: 96, orlan: 3 },
+  { date: '2022-05-24', total: 98,  berkut: 90, orlan: 8 }
+];
+
+// Monthly verified data: [month, pax, mgo_cons, fw_cons, dist_nm]
+const MONTHLY = [
+  ['2019-10', 0,    66.29, 17,   1466],
+  ['2019-11', 53,   69,    85,   369.2],
+  ['2019-12', 573,  128.2, 94,   0],
+  ['2020-01', 1236, 195.5, 78,   194],
+  ['2020-02', 586,  208.5, 77,   223.2],
+  ['2020-03', 816,  213.4, 90,   49],
+  ['2020-04', 143,  94.8,  86,   310],
+  ['2020-05', 256,  83.45, 66,   0],
+  ['2020-06', 161,  103.1, 72,   36],
+  ['2020-07', 541,  115.9, 97,   199.7],
+  ['2020-08', 474,  107.7, 114,  1215],
+  ['2020-09', 251,  81.6,  81,   32],
+  ['2020-10', 278,  74.1,  75,   250],
+  ['2020-11', 177,  44.7,  102,  0],
+  ['2020-12', 360,  88.8,  119,  0],
+  ['2021-01', 322,  116.7, 102,  0],
+  ['2021-02', 419,  129.5, 76,   35],
+  ['2021-03', 491,  136,   81,   102.5],
+  ['2021-04', 675,  104,   71,   90],
+  ['2021-05', 326,  113.1, 83,   168.6],
+  ['2021-06', 520,  88.7,  89,   71],
+  ['2021-07', 551,  89.4,  88,   140],
+  ['2021-08', 687,  71.3,  79,   355],
+  ['2021-09', 536,  77.6,  88,   514],
+  ['2021-10', 423,  81.6,  87,   7],
+  ['2021-11', 628,  72.7,  95,   76],
+  ['2021-12', 641,  88.6,  94,   94],
+  ['2022-01', 453,  111.2, 67,   75],
+  ['2022-02', 292,  89.85, 69,   50],
+  ['2022-03', 552,  112.3, 83,   59.5],
+  ['2022-04', 585,  97.44, 96,   185],
+  ['2022-05', 479,  83.4,  78,   72],
+  ['2022-06', 686,  79.2,  90,   6],
+  ['2022-07', 641,  69.8,  98,   62],
+  ['2022-08', 661,  93.1,  104,  48.5],
+  ['2022-09', 359,  84.5,  108,  43],
+  ['2022-10', 265,  63.8,  82,   2.5],
+  ['2022-11', 89,   114.9, 109,  4883],
+  ['2022-12', 334,  73.5,  78,   71],
+  ['2023-01', 456,  89.8,  91,   161],
+  ['2023-02', 441,  119.3, 77,   77],
+  ['2023-03', 512,  106,   87,   364.7],
+  ['2023-04', 250,  51.5,  79,   88],
+  ['2023-05', 119,  60.8,  76,   0],
+  ['2023-06', 472,  91.2,  93,   39.7],
+  ['2023-07', 508,  97.1,  91,   171.4],
+  ['2023-08', 473,  95.4,  96,   3],
+  ['2023-09', 353,  96.6,  92,   141.5],
+  ['2023-10', 0,    114.6, 70,   8888.2],
+  ['2023-11', 0,    28.3,  242,  1270.8],
+  ['2023-12', 153,  108,   74,   5218.2],
+  ['2024-01', 309,  97.7,  77,   101.2],
+  ['2024-02', 415,  128.3, 78,   214],
+  ['2024-03', 614,  125.94,79,   0],
+  ['2024-04', 645,  83.8,  80,   0],
+  ['2024-05', 94,   69.08, 64,   1084.9],
+  ['2024-06', 0,    62.2,  53,   0],
+  ['2024-07', 299,  87.6,  85,   1230.3],
+  ['2024-08', 657,  75.63, 72,   0],
+  ['2024-09', 553,  72.61, 55,   0],
+  ['2024-10', 658,  86.94, 76,   10],
+  ['2024-11', 311,  66.81, 72,   22],
+  ['2024-12', 160,  44.88, 65,   0],
+  ['2025-01', 407,  101.17,52,   0],
+  ['2025-02', 186,  66.55, 54,   0],
+  ['2025-03', 319,  95.1,  76,   0],
+  ['2025-04', 383,  80.67, 59,   9.5],
+  ['2025-05', 442,  78.88, 76,   420.6],
+  ['2025-06', 0,    7.37,  27,   0],
+  ['2025-09', 0,    8.19,  33,   12.4],
+  ['2025-10', 0,    15.09, 66,   24.9],
+  ['2025-11', 0,    17.26, 67,   0],
+  ['2025-12', 0,    18.28, 78,   0],
+  ['2026-01', 0,    20.1,  61,   0],
+  ['2026-02', 0,    22.87, 55.8, 0],
+  ['2026-03', 0,    22.57, 58.4, 120.4],
+  ['2026-04', 0,    17.36, 60,   375],
+  ['2026-05', 0,    27.35, 55,   604.3],
+  ['2026-06', 630,  67.91, 53,   1985.3],
+  ['2026-07', 788,  73.42, 67,   1868.9],
+  ['2026-08', 705,  67.67, 79,   1328.8],
+  ['2026-09', 561,  61.79, 76,   1556],
+  ['2026-10', 457,  54.59, 60,   305.8],
+  ['2026-11', 0,    79.11, 74.5, 2053],
+  ['2026-12', 0,    1.16,  47,   0]
+];
+
+const fmtNum = (n, dec = 0) =>
+  Number(n).toLocaleString('ru-RU', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+// Slide Navigation
+const slides = Array.from(document.querySelectorAll('.slide'));
+const totalSlides = slides.length;
+let currentSlide = 0;
+
+const navDots = document.getElementById('navDots');
+for (let i = 0; i < totalSlides; i++) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', 'Слайд ' + (i + 1));
+  b.className = 'nav-dot h-2 w-2 rounded-full bg-slate-300 hover:bg-sky-400';
+  b.addEventListener('click', () => goSlide(i));
+  navDots.appendChild(b);
+}
+
+const charts = {};
+function goSlide(idx) {
+  currentSlide = Math.max(0, Math.min(totalSlides - 1, idx));
+  slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  Array.from(navDots.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  document.getElementById('slideNum').textContent = String(currentSlide + 1);
+  document.getElementById('slideSelect').value = String(currentSlide);
+  document.getElementById('btnPrev').disabled = currentSlide === 0;
+  document.getElementById('btnNext').disabled = currentSlide === totalSlides - 1;
+  initChartsForSlide(currentSlide);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('btnPrev').addEventListener('click', () => goSlide(currentSlide - 1));
+document.getElementById('btnNext').addEventListener('click', () => goSlide(currentSlide + 1));
+document.getElementById('slideSelect').addEventListener('change', e => goSlide(Number(e.target.value)));
+document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') goSlide(currentSlide + 1);
+  else if (e.key === 'ArrowLeft') goSlide(currentSlide - 1);
+  else if (e.key === 'Home') goSlide(0);
+  else if (e.key === 'End') goSlide(totalSlides - 1);
+});
+
+// Populate static FROG table on Slide 3
+const tbodyFrog = document.getElementById('tbodyFrog');
+YEARLY.forEach(r => {
+  const avg = r.tdays > 0 ? (r.pax_total / r.tdays) : 0;
+  const lifts = Math.ceil(r.pax_total / 6);
+  const hMin = Math.round((lifts * 12) / 60);
+  const hMax = Math.round((lifts * 15) / 60);
+  const tr = document.createElement('tr');
+  tr.className = 'hover:bg-slate-50';
+  tr.innerHTML = `
+    <td class="px-2.5 py-2 font-semibold text-[#0f2942]">${r.year}</td>
+    <td class="px-2.5 py-2 text-right">${fmtNum(r.tdays)}</td>
+    <td class="px-2.5 py-2 text-right">${fmtNum(r.frog)}</td>
+    <td class="px-2.5 py-2 text-right font-semibold">${fmtNum(r.pax_total)}</td>
+    <td class="px-2.5 py-2 text-right text-indigo-700 font-semibold">${fmtNum(avg, 1)}</td>
+    <td class="px-2.5 py-2 text-right text-slate-700">${fmtNum(lifts)}</td>
+    <td class="px-2.5 py-2 text-right text-slate-600 whitespace-nowrap">${hMin}–${hMax}</td>
+  `;
+  tbodyFrog.appendChild(tr);
+});
+
+// Sortable Summary Table on Slide 7
+let sortKey = 'year';
+let sortAsc = true;
+function renderSummaryTable() {
+  const rows = [...YEARLY].sort((a, b) => {
+    const va = sortKey === 'year' ? Number(a[sortKey]) : a[sortKey];
+    const vb = sortKey === 'year' ? Number(b[sortKey]) : b[sortKey];
+    return sortAsc ? va - vb : vb - va;
+  });
+  const tbody = document.getElementById('tbodySummary');
+  tbody.innerHTML = '';
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.className = 'hover:bg-sky-50/60 transition-colors';
+    tr.innerHTML = `
+      <td class="px-3 py-2.5 font-bold text-[#0f2942]">${r.year}</td>
+      <td class="px-3 py-2.5 text-right text-slate-600">${fmtNum(r.days)}</td>
+      <td class="px-3 py-2.5 text-right font-semibold text-[#0f2942]">${fmtNum(r.pax_total)}</td>
+      <td class="px-3 py-2.5 text-right text-indigo-700">${fmtNum(r.berkut)}</td>
+      <td class="px-3 py-2.5 text-right text-sky-700">${fmtNum(r.orlan)}</td>
+      <td class="px-3 py-2.5 text-right">${fmtNum(r.frog)}</td>
+      <td class="px-3 py-2.5 text-right font-semibold text-amber-700">${fmtNum(r.mgo_cons, 2)}</td>
+      <td class="px-3 py-2.5 text-right">${fmtNum(r.mgo_pd, 2)}</td>
+      <td class="px-3 py-2.5 text-right">${fmtNum(r.mgo_load, 2)}</td>
+      <td class="px-3 py-2.5 text-right font-semibold text-teal-700">${fmtNum(r.fw_cons, 1)}</td>
+      <td class="px-3 py-2.5 text-right">${fmtNum(r.fw_pd, 2)}</td>
+      <td class="px-3 py-2.5 text-right">${fmtNum(r.dist, 1)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+document.querySelectorAll('#summaryTable th[data-sort]').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.getAttribute('data-sort');
+    if (sortKey === key) sortAsc = !sortAsc;
+    else { sortKey = key; sortAsc = key === 'year'; }
+    renderSummaryTable();
+  });
+});
+renderSummaryTable();
+
+// CSV Export
+document.getElementById('btnExportCsv').addEventListener('click', () => {
+  const header = ['Год','Дней','Персонал','Беркут','Орлан','FROG','MGO_расход_т','MGO_т_сут','MGO_бункеровка_очищ_т','FW_расход_т','FW_т_сут','Дистанция_NM'];
+  const lines = [header.join(';')];
+  YEARLY.forEach(r => {
+    lines.push([r.year, r.days, r.pax_total, r.berkut, r.orlan, r.frog, r.mgo_cons, r.mgo_pd, r.mgo_load, r.fw_cons, r.fw_pd, r.dist].join(';'));
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'arcticaborg_drr_summary_2019_2026.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+});
+
+// Charts initialization (lazy per slide to guarantee crisp sizing)
+const years = YEARLY.map(r => r.year);
+let paxPlatMode = 'all';
+let mgoMode = 'dedup';
+let fwMode = 'dedup';
+
+function buildPaxYearChart() {
+  const ctx = document.getElementById('chartPaxYear');
+  if (charts.paxYear) charts.paxYear.destroy();
+  const datasets = [];
+  if (paxPlatMode === 'all' || paxPlatMode === 'berkut') {
+    datasets.push({
+      label: 'Беркут',
+      data: YEARLY.map(r => r.berkut),
+      backgroundColor: '#4f46e5',
+      borderRadius: paxPlatMode === 'berkut' ? 6 : 0
+    });
+  }
+  if (paxPlatMode === 'all' || paxPlatMode === 'orlan') {
+    datasets.push({
+      label: 'Орлан',
+      data: YEARLY.map(r => r.orlan),
+      backgroundColor: '#0ea5e9',
+      borderRadius: 6
+    });
+  }
+  const titleMap = {
+    all: 'Трансферы с/на платформы (Беркут + Орлан)',
+    berkut: 'Трансферы с/на платформу «Беркут» (18 089 чел.)',
+    orlan: 'Трансферы с/на платформу «Орлан» (12 687 чел.)'
+  };
+  document.getElementById('paxBarTitle').textContent = titleMap[paxPlatMode];
+  charts.paxYear = new Chart(ctx, {
+    type: 'bar',
+    data: { labels: years, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        x: { stacked: paxPlatMode === 'all', grid: { display: false } },
+        y: { stacked: paxPlatMode === 'all', beginAtZero: true }
+      }
+    }
+  });
+}
+
+function buildPaxPieChart() {
+  if (charts.paxPie) { charts.paxPie.resize(); return; }
+  charts.paxPie = new Chart(document.getElementById('chartPaxPie'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Беркут', 'Орлан', 'Прочие / н/д'],
+      datasets: [{
+        data: [18089, 12687, 74],
+        backgroundColor: ['#4f46e5', '#0ea5e9', '#94a3b8'],
+        borderWidth: 2,
+        borderColor: '#f8fafc'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+
+function buildTopDaysChart() {
+  if (charts.topDays) { charts.topDays.resize(); return; }
+  charts.topDays = new Chart(document.getElementById('chartTopDays'), {
+    type: 'bar',
+    data: {
+      labels: TOP_DAYS.map(d => d.date),
+      datasets: [
+        { label: 'Беркут', data: TOP_DAYS.map(d => d.berkut), backgroundColor: '#4f46e5' },
+        { label: 'Орлан',  data: TOP_DAYS.map(d => d.orlan),  backgroundColor: '#0ea5e9', borderRadius: 4 }
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        x: { stacked: true, beginAtZero: true },
+        y: { stacked: true, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function buildMgoChart() {
+  const ctx = document.getElementById('chartMgoYear');
+  if (charts.mgoYear) charts.mgoYear.destroy();
+  const loadData = YEARLY.map(r => mgoMode === 'dedup' ? r.mgo_load : r.mgo_load_raw);
+  document.getElementById('mgoLoadKpi').textContent = mgoMode === 'dedup' ? '6 690,2 т' : '6 878,6 т';
+  document.getElementById('mgoLoadSub').textContent = mgoMode === 'dedup' ? 'без 2 дублей' : 'сырая сумма';
+  charts.mgoYear = new Chart(ctx, {
+    data: {
+      labels: years,
+      datasets: [
+        { type: 'bar', label: 'Расход MGO (т)', data: YEARLY.map(r => r.mgo_cons), backgroundColor: '#ea580c', borderRadius: 4, yAxisID: 'y' },
+        { type: 'bar', label: mgoMode === 'dedup' ? 'Бункеровка очищ. (т)' : 'Бункеровка сырая (т)', data: loadData, backgroundColor: '#94a3b8', borderRadius: 4, yAxisID: 'y' },
+        { type: 'line', label: 'Среднее (т/сут)', data: YEARLY.map(r => r.mgo_pd), borderColor: '#0f2942', backgroundColor: '#0f2942', tension: 0.3, borderWidth: 2.5, pointRadius: 4, yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, title: { display: true, text: 'тонн' } },
+        y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'т/сут' } }
+      }
+    }
+  });
+}
+
+function buildDistChart() {
+  if (charts.distYear) { charts.distYear.resize(); return; }
+  charts.distYear = new Chart(document.getElementById('chartDistYear'), {
+    type: 'bar',
+    data: {
+      labels: years,
+      datasets: [{
+        label: 'Дистанция (NM)',
+        data: YEARLY.map(r => r.dist),
+        backgroundColor: '#0284c7',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false } }, y: { beginAtZero: true } }
+    }
+  });
+}
+
+function buildFwChart() {
+  const ctx = document.getElementById('chartFwYear');
+  if (charts.fwYear) charts.fwYear.destroy();
+  const loadData = YEARLY.map(r => fwMode === 'dedup' ? r.fw_load : r.fw_load_raw);
+  document.getElementById('fwLoadKpi').textContent = fwMode === 'dedup' ? '5 971 т' : '6 349 т';
+  document.getElementById('fwLoadSub').textContent = fwMode === 'dedup' ? 'без 30 дублей' : 'сырая сумма';
+  charts.fwYear = new Chart(ctx, {
+    data: {
+      labels: years,
+      datasets: [
+        { type: 'bar', label: 'Расход FW (т)', data: YEARLY.map(r => r.fw_cons), backgroundColor: '#0d9488', borderRadius: 4, yAxisID: 'y' },
+        { type: 'bar', label: fwMode === 'dedup' ? 'Приём очищ. (т)' : 'Приём сырой (т)', data: loadData, backgroundColor: '#99f6e4', borderRadius: 4, yAxisID: 'y' },
+        { type: 'line', label: 'Среднее (т/сут)', data: YEARLY.map(r => r.fw_pd), borderColor: '#0f2942', backgroundColor: '#0f2942', tension: 0.3, borderWidth: 2.5, pointRadius: 4, yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, title: { display: true, text: 'тонн' } },
+        y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'т/сут' } }
+      }
+    }
+  });
+}
+
+function buildMonthlyChart() {
+  const metric = document.getElementById('monthMetric').value;
+  const yr = document.getElementById('monthYear').value;
+  const filtered = yr === 'all' ? MONTHLY : MONTHLY.filter(m => m[0].startsWith(yr));
+  const idxMap = { pax: 1, mgo: 2, fw: 3, dist: 4 };
+  const labelMap = { pax: 'Персонал (чел.)', mgo: 'Расход MGO (т)', fw: 'Расход FW (т)', dist: 'Дистанция (NM)' };
+  const colorMap = { pax: '#4f46e5', mgo: '#ea580c', fw: '#0d9488', dist: '#0284c7' };
+  const ctx = document.getElementById('chartMonthly');
+  if (charts.monthly) charts.monthly.destroy();
+  charts.monthly = new Chart(ctx, {
+    type: yr === 'all' ? 'line' : 'bar',
+    data: {
+      labels: filtered.map(m => m[0]),
+      datasets: [{
+        label: labelMap[metric],
+        data: filtered.map(m => m[idxMap[metric]]),
+        borderColor: colorMap[metric],
+        backgroundColor: yr === 'all' ? colorMap[metric] + '1F' : colorMap[metric],
+        fill: yr === 'all',
+        tension: 0.25,
+        borderWidth: 2,
+        pointRadius: yr === 'all' ? 2 : 0,
+        borderRadius: yr === 'all' ? 0 : 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxTicksLimit: 18, font: { size: 11 } } },
+        y: { beginAtZero: true }
+      }
+    }
+  });
+}
+
+function initChartsForSlide(idx) {
+  if (idx === 1) { buildPaxYearChart(); buildPaxPieChart(); }
+  else if (idx === 2) { buildTopDaysChart(); }
+  else if (idx === 3) { buildMgoChart(); buildDistChart(); }
+  else if (idx === 4) { buildFwChart(); }
+  else if (idx === 5) { buildMonthlyChart(); }
+}
+
+// Toggle buttons
+document.querySelectorAll('.plat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    paxPlatMode = btn.getAttribute('data-plat');
+    document.querySelectorAll('.plat-btn').forEach(b => {
+      const act = b === btn;
+      b.className = 'plat-btn px-3 py-1.5 text-xs font-semibold rounded-md transition ' +
+        (act ? 'bg-white text-[#0f2942] shadow-sm' : 'text-slate-600 hover:text-[#0f2942]');
+    });
+    buildPaxYearChart();
+  });
+});
+
+document.querySelectorAll('.mgo-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    mgoMode = btn.getAttribute('data-mgo');
+    document.querySelectorAll('.mgo-btn').forEach(b => {
+      const act = b === btn;
+      b.className = 'mgo-btn px-3 py-1.5 text-xs font-semibold rounded-md transition ' +
+        (act ? 'bg-white text-[#0f2942] shadow-sm' : 'text-slate-600 hover:text-[#0f2942]');
+    });
+    buildMgoChart();
+  });
+});
+
+document.querySelectorAll('.fw-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    fwMode = btn.getAttribute('data-fw');
+    document.querySelectorAll('.fw-btn').forEach(b => {
+      const act = b === btn;
+      b.className = 'fw-btn px-3 py-1.5 text-xs font-semibold rounded-md transition ' +
+        (act ? 'bg-white text-[#0f2942] shadow-sm' : 'text-slate-600 hover:text-[#0f2942]');
+    });
+    buildFwChart();
+  });
+});
+
+document.getElementById('monthMetric').addEventListener('change', buildMonthlyChart);
+document.getElementById('monthYear').addEventListener('change', buildMonthlyChart);
+
+// Init icons & slide 0
+if (window.lucide) lucide.createIcons();
+goSlide(0);
+</script>
+</body>
+</html>
