@@ -70,7 +70,10 @@
           <option value="4">5. Пресная вода (FW)</option>
           <option value="5">6. Помесячная сезонность</option>
           <option value="6">7. Сводная таблица</option>
-          <option value="7">8. Доки, аудит и выводы</option>
+          <option value="7">8. Суда-партнёры</option>
+          <option value="8">9. Источники MGO и FW</option>
+          <option value="9">10. География, погода и расход</option>
+          <option value="10">11. Доки, аудит и выводы</option>
         </select>
         <button id="btnPrint" type="button" title="Печать / Сохранить в PDF"
           class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition">
@@ -522,6 +525,216 @@
       </p>
     </section>
 
+    <!-- SLIDE 8: PARTNER VESSELS -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-1">Слайд 8 · Совместные операции</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f2942]">Контакты с судами-партнёрами</h2>
+          <p class="text-sm text-slate-500 mt-1">Упоминания швартовок, передачи топлива (MGO), пресной воды (FW), персонала и груза в суточных логах DRR (2019–2026).</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-900">5 судов-партнёров</span>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900">196 событий · 70 судо-дней</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Лидер контактов</div>
+          <div class="text-lg font-extrabold text-[#0f2942] mt-0.5">Vitus Bering</div>
+          <div class="text-xs text-slate-600 mt-0.5">34 дня · 114 событий</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Второе по активности</div>
+          <div class="text-lg font-extrabold text-[#0f2942] mt-0.5">Aleksey Chirikov</div>
+          <div class="text-xs text-slate-600 mt-0.5">27 дней · 67 событий</div>
+        </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5">
+          <div class="text-[11px] font-semibold text-amber-800 uppercase">STS топливо (MGO)</div>
+          <div class="text-lg font-extrabold text-amber-900 mt-0.5">48 событий</div>
+          <div class="text-xs text-amber-800 mt-0.5">1 921,7 т · 28,7% от приёма</div>
+        </div>
+        <div class="rounded-xl bg-cyan-50 border border-cyan-200 p-3.5">
+          <div class="text-[11px] font-semibold text-cyan-800 uppercase">STS пресная вода</div>
+          <div class="text-lg font-extrabold text-cyan-900 mt-0.5">15 событий</div>
+          <div class="text-xs text-cyan-800 mt-0.5">673 т · 11,3% от приёма</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-5 bg-slate-50/70 rounded-xl border border-slate-200 p-4">
+          <h3 class="text-sm font-bold text-[#0f2942] mb-2">Структура событий по судам</h3>
+          <div class="relative h-64">
+            <canvas id="chartVessels"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">Одно событие в журнале может одновременно относиться к нескольким типам операций (например, швартовка и приём топлива).</p>
+        </div>
+
+        <div class="lg:col-span-7 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-[#0f2942] text-white">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold">Судно</th>
+                <th class="px-2.5 py-2.5 font-semibold text-right">Дн.</th>
+                <th class="px-2.5 py-2.5 font-semibold text-right">Соб.</th>
+                <th class="px-2.5 py-2.5 font-semibold">Период</th>
+                <th class="px-2.5 py-2.5 font-semibold">Операции</th>
+              </tr>
+            </thead>
+            <tbody id="vesselsTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600">
+        <span class="font-bold text-[#0f2942]">Примечание по данным:</span>
+        в сводке учтены все распознанные имена судов из текстовых журналов <code>_drr_pax_log.tsv</code>. Для <em>Romona</em> указана дата по тексту записи (<code>2019-11-23</code>), для <em>Polar</em> — операции с <code>IBT Polar Pevek</code>, для <em>Gennadiy Nevelskoy</em> — высадка на СВП <code>hovercraft "Nevelskoy"</code>.
+      </div>
+    </section>
+
+    <!-- SLIDE 9: MGO & FW SOURCES -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-1">Слайд 9 · Логистика снабжения</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f2942]">Источники топлива (MGO) и пресной воды (FW)</h2>
+          <p class="text-sm text-slate-500 mt-1">Откуда судно принимало бункер и воду (дедуплицированные объёмы: MGO <strong>6 690,2 т</strong>, FW <strong>5 971 т</strong>).</p>
+        </div>
+        <div class="inline-flex bg-slate-100 p-1 rounded-lg border border-slate-200 self-start">
+          <button type="button" data-src-tab="overview" class="src-tab-btn px-3 py-1.5 text-xs font-semibold rounded-md transition bg-white text-[#0f2942] shadow-sm">Сводка</button>
+          <button type="button" data-src-tab="mgo_samples" class="src-tab-btn px-3 py-1.5 text-xs font-semibold rounded-md transition text-slate-600 hover:text-[#0f2942]">Примеры STS MGO</button>
+          <button type="button" data-src-tab="fw_samples" class="src-tab-btn px-3 py-1.5 text-xs font-semibold rounded-md transition text-slate-600 hover:text-[#0f2942]">Примеры STS FW</button>
+        </div>
+      </div>
+
+      <div id="srcOverviewPane" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-slate-50/70 rounded-xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-[#0f2942]">Топливо MGO (6 690,2 т)</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">STS: 28,7%</span>
+          </div>
+          <div class="relative h-56 mb-3">
+            <canvas id="chartMgoSources"></canvas>
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">Источник</th>
+                  <th class="px-2 py-2 font-semibold text-right">Опер.</th>
+                  <th class="px-2 py-2 font-semibold text-right">Тонн</th>
+                  <th class="px-2 py-2 font-semibold text-right">Доля</th>
+                </tr>
+              </thead>
+              <tbody id="mgoSrcTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-slate-50/70 rounded-xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-[#0f2942]">Пресная вода FW (5 971 т)</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800">STS: 11,3%</span>
+          </div>
+          <div class="relative h-56 mb-3">
+            <canvas id="chartFwSources"></canvas>
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">Источник</th>
+                  <th class="px-2 py-2 font-semibold text-right">Опер.</th>
+                  <th class="px-2 py-2 font-semibold text-right">Тонн</th>
+                  <th class="px-2 py-2 font-semibold text-right">Доля</th>
+                </tr>
+              </thead>
+              <tbody id="fwSrcTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="srcMgoSamplesPane" class="hidden">
+        <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+          <h3 class="text-sm font-bold text-amber-900 mb-2">Подтверждённые бункеровки MGO с судов-партнёров (15 примеров)</h3>
+          <div id="mgoShipSamplesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <div id="srcFwSamplesPane" class="hidden">
+        <div class="rounded-xl border border-cyan-200 bg-cyan-50/50 p-4">
+          <h3 class="text-sm font-bold text-cyan-900 mb-2">Подтверждённый приём пресной воды FW с судов-партнёров (15 примеров)</h3>
+          <div id="fwShipSamplesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: GEOGRAPHY, WEATHER & FUEL EFFICIENCY -->
+    <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+      <div class="mb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-1">Слайд 10 · Операционная среда</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f2942]">География, погода и удельный расход MGO</h2>
+        <p class="text-sm text-slate-500 mt-1">Распределение <strong>2 516 суток</strong> по локациям, упоминания льда/штормов и сравнение расхода топлива по режиму работы.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+        <div class="bg-slate-50/70 rounded-xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-[#0f2942]">Сутки по позициям (Position)</h3>
+            <span class="text-[11px] font-semibold text-slate-500">Набиль: 74,7%</span>
+          </div>
+          <div class="relative h-60">
+            <canvas id="chartPositions"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">В категорию «Прочее» (339 дн.) входят, в т.ч., <strong>184 дня</strong> в заливе Анива / бухте Лососей; в «Верфи Китая» (84 дн.) — Changxindao Shipyard (46) и Чжоушань (31).</p>
+        </div>
+
+        <div class="bg-slate-50/70 rounded-xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-[#0f2942]">Удельный расход MGO по режиму (т/сут)</h3>
+            <span class="text-[11px] font-semibold text-slate-500">FROG vs обычный vs док</span>
+          </div>
+          <div class="relative h-60">
+            <canvas id="chartFuelEff"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">Активный день с FROG-высадками расходует в 2–3 раза больше MGO, чем обычное дежурство или стоянка.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 bg-slate-50/70 rounded-xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-[#0f2942]">Ледовые и штормовые дни в логах</h3>
+            <span class="text-[11px] font-semibold text-sky-700">Лёд: 152 дн. · Шторм: 5 дн.</span>
+          </div>
+          <div class="relative h-44">
+            <canvas id="chartWeather"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5">Пик ледовых записей — <strong>2024 (70 дн.)</strong> и <strong>2025 (52 дн.)</strong>. Явных записей о тумане (fog) в текстовых ячейках DRR: 0.</p>
+        </div>
+
+        <div class="lg:col-span-6 rounded-xl border border-slate-200 overflow-x-auto bg-white">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-[#0f2942] text-white">
+              <tr>
+                <th class="px-3 py-2 font-semibold">Год</th>
+                <th class="px-2 py-2 font-semibold text-right">FROG дн.</th>
+                <th class="px-2 py-2 font-semibold text-right">т/сут FROG</th>
+                <th class="px-2 py-2 font-semibold text-right">т/сут норм.</th>
+                <th class="px-2 py-2 font-semibold text-right">т / 100 NM</th>
+              </tr>
+            </thead>
+            <tbody id="fuelEffTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+          <div class="px-3 py-2 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500">
+            Высокий показатель «т / 100 NM» в 2020–2021 и 2025 гг. отражает доминирование стоянок и DP/подходов у платформ, а не ходового расхода.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SLIDE 8: DRYDOCKS, DATA QUALITY & TAKEAWAYS -->
     <section class="slide slide-shell bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
       <div class="mb-5">
@@ -628,7 +841,7 @@
       <div class="flex flex-col items-center gap-1">
         <div class="flex items-center gap-1.5" id="navDots" aria-label="Индикатор слайдов"></div>
         <div class="text-[11px] text-slate-500">
-          Слайд <span id="slideNum" class="font-semibold text-slate-800">1</span> / 8
+          Слайд <span id="slideNum" class="font-semibold text-slate-800">1</span> / 11
           <span class="hidden md:inline"> · стрелки ← → на клавиатуре</span>
         </div>
       </div>
@@ -1100,12 +1313,330 @@ function buildMonthlyChart() {
   });
 }
 
+// Extra analytics data (_drr_ops_extra.json)
+const OPS_EXTRA = {
+  vessels: [
+    { name: 'Vitus Bering', days: 34, events: 114, period: '12.2019 — 10.2026', water: 9, fuel: 32, pax: 6, cargo: 1, moor: 67, sample: '2019-12-30 : Entered 5 km zone of Orlan platform. Proceeding to Vitus Bering' },
+    { name: 'Aleksey Chirikov', days: 27, events: 67, period: '03.2020 — 08.2026', water: 6, fuel: 16, pax: 1, cargo: 0, moor: 31, sample: '2020-03-16 : Proceed to Rig Berkut. Follow icebreker A.Chirikov' },
+    { name: 'Polar Pevek', days: 6, events: 8, period: '01.2020 — 03.2022', water: 0, fuel: 0, pax: 6, cargo: 0, moor: 8, sample: '2020-01-27 : Mooring ops with IBT Polar Pevek. Crew change 6/6 prs' },
+    { name: 'Gennadiy Nevelskoy', days: 2, events: 3, period: '03.2020', water: 0, fuel: 0, pax: 3, cargo: 0, moor: 0, sample: '2020-03-18 : Disembarked 10 pax to hovercraft "Nevelskoy"' },
+    { name: 'Romona', days: 1, events: 4, period: '11.2019', water: 0, fuel: 0, pax: 4, cargo: 0, moor: 2, sample: '2019-11-23 : Mooring at jetty of port Nabil. Embark 2 pax of Romona' }
+  ],
+  mgoSources: [
+    { label: 'Порт Набиль', count: 39, tons: 3963.77 },
+    { label: 'т/х Vitus Bering', count: 12, tons: 1071.75 },
+    { label: 'т/х Aleksey Chirikov', count: 9, tons: 849.99 },
+    { label: 'Не указано / прочее', count: 5, tons: 479.80 },
+    { label: 'Порт Корсаков', count: 3, tons: 299.88 },
+    { label: 'Владивосток / док', count: 1, tons: 25.00 }
+  ],
+  fwSources: [
+    { label: 'Порт Набиль', count: 377, tons: 4178 },
+    { label: 'Не указано / прочее', count: 15, tons: 428 },
+    { label: 'т/х Vitus Bering', count: 10, tons: 390 },
+    { label: 'Порт Корсаков', count: 5, tons: 366 },
+    { label: 'т/х Aleksey Chirikov', count: 8, tons: 283 },
+    { label: 'Китай / верфь', count: 10, tons: 182 },
+    { label: 'Владивосток / док', count: 1, tons: 80 },
+    { label: 'Порт Де-Кастри', count: 4, tons: 64 }
+  ],
+  mgoShipSamples: [
+    '2019-12-30 | 71.7т | Vitus Bering | At Nabil',
+    '2020-03-19 | 100т | Aleksey Chirikov | At Nabil',
+    '2020-07-26 | 101.3т | Aleksey Chirikov | At NABIL',
+    '2020-09-25 | 100т | Vitus Bering | At Nabil',
+    '2021-05-30 | 100.12т | Vitus Bering | At Nabil',
+    '2022-04-01 | 99.95т | Aleksey Chirikov | At Nabil',
+    '2022-09-25 | 99.5т | Aleksey Chirikov | At Nabil',
+    '2023-02-19 | 59.5т | Aleksey Chirikov | Nabil',
+    '2023-03-26 | 90т | Aleksey Chirikov | Nabil',
+    '2024-01-07 | 99.93т | Vitus Bering | Nabil',
+    '2024-03-01 | 120т | Vitus Bering | Nabil',
+    '2024-08-30 | 100т | Vitus Bering | To Nabil',
+    '2024-10-07 | 100т | Vitus Bering | To Nabil',
+    '2024-11-15 | 100т | Aleksey Chirikov | To Nabil',
+    '2025-02-17 | 99.74т | Aleksey Chirikov | To Nabil'
+  ],
+  fwShipSamples: [
+    '2020-01-29 | 10т | Vitus Bering | At Orlan',
+    '2020-03-17 | 10т | Aleksey Chirikov | At Nabil',
+    '2020-10-03 | 10т | Vitus Bering | At Nabil',
+    '2021-04-17 | 10т | Aleksey Chirikov | At Sea',
+    '2021-04-28 | 10т | Aleksey Chirikov | At Nabil',
+    '2024-08-30 | 30т | Vitus Bering | To Nabil',
+    '2024-09-18 | 50т | Vitus Bering | To Nabil',
+    '2024-10-07 | 30т | Vitus Bering | To Nabil',
+    '2024-10-29 | 70т | Aleksey Chirikov | To Nabil',
+    '2024-11-15 | 50т | Aleksey Chirikov | To Nabil',
+    '2024-12-17 | 33т | Aleksey Chirikov | To Nabil',
+    '2025-01-06 | 50т | Vitus Bering | To Nabil',
+    '2025-02-17 | 50т | Aleksey Chirikov | To Nabil',
+    '2025-03-12 | 70т | Vitus Bering | To Набиль',
+    '2026-08-14 | 50т | Aleksey Chirikov | At п.Набиль'
+  ],
+  positions: [
+    { label: 'Набиль', days: 1879 },
+    { label: 'Прочее (в т.ч. б. Лососей)', days: 339 },
+    { label: 'Верфи Китая', days: 84 },
+    { label: 'Владивосток / док', days: 63 },
+    { label: 'Не указано', days: 40 },
+    { label: 'Корсаков', days: 39 },
+    { label: 'Море / переход', days: 39 },
+    { label: 'Де-Кастри', days: 33 }
+  ],
+  weather: [
+    { year: '2019', storm: 0, ice: 0 },
+    { year: '2020', storm: 0, ice: 5 },
+    { year: '2021', storm: 1, ice: 4 },
+    { year: '2022', storm: 0, ice: 4 },
+    { year: '2023', storm: 0, ice: 17 },
+    { year: '2024', storm: 0, ice: 70 },
+    { year: '2025', storm: 0, ice: 52 },
+    { year: '2026', storm: 4, ice: 0 }
+  ],
+  fuelEff: [
+    { year: '2019', activeDays: 13, activePd: 7.04, normalPd: 3.12, lowPd: 0.30, per100: 14.36 },
+    { year: '2020', activeDays: 189, activePd: 5.52, normalPd: 2.09, lowPd: 0.00, per100: 56.26 },
+    { year: '2021', activeDays: 184, activePd: 4.48, normalPd: 1.90, lowPd: 0.00, per100: 70.73 },
+    { year: '2022', activeDays: 138, activePd: 4.29, normalPd: 2.20, lowPd: 0.18, per100: 19.31 },
+    { year: '2023', activeDays: 115, activePd: 4.65, normalPd: 2.51, lowPd: 0.07, per100: 6.45 },
+    { year: '2024', activeDays: 116, activePd: 4.98, normalPd: 1.70, lowPd: 0.00, per100: 37.62 },
+    { year: '2025', activeDays: 47, activePd: 5.44, normalPd: 1.05, lowPd: 0.35, per100: 104.53 },
+    { year: '2026', activeDays: 68, activePd: 3.43, normalPd: 1.31, lowPd: 0.08, per100: 5.06 }
+  ]
+};
+
+function fmtRuNum(n, dec = 1) {
+  return Number(n).toLocaleString('ru-RU', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+
+function renderVesselsTable() {
+  const tb = document.getElementById('vesselsTableBody');
+  if (!tb || tb.dataset.ready) return;
+  tb.innerHTML = OPS_EXTRA.vessels.map(v => {
+    const tags = [];
+    if (v.moor) tags.push(`<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">Швартовка: ${v.moor}</span>`);
+    if (v.fuel) tags.push(`<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">MGO: ${v.fuel}</span>`);
+    if (v.water) tags.push(`<span class="px-1.5 py-0.5 rounded bg-cyan-100 text-cyan-800 font-medium">FW: ${v.water}</span>`);
+    if (v.pax) tags.push(`<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-medium">Люди: ${v.pax}</span>`);
+    if (v.cargo) tags.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-medium">Груз: ${v.cargo}</span>`);
+    return `<tr class="hover:bg-slate-50 align-top">
+      <td class="px-3 py-2.5">
+        <div class="font-bold text-[#0f2942]">${v.name}</div>
+        <div class="text-[10px] text-slate-400 mt-0.5 line-clamp-2">${v.sample}</div>
+      </td>
+      <td class="px-2.5 py-2.5 text-right font-semibold text-slate-800">${v.days}</td>
+      <td class="px-2.5 py-2.5 text-right font-semibold text-sky-800">${v.events}</td>
+      <td class="px-2.5 py-2.5 text-slate-600 whitespace-nowrap">${v.period}</td>
+      <td class="px-2.5 py-2.5"><div class="flex flex-wrap gap-1">${tags.join('')}</div></td>
+    </tr>`;
+  }).join('');
+  tb.dataset.ready = '1';
+}
+
+function buildVesselsChart() {
+  const el = document.getElementById('chartVessels');
+  if (!el) return;
+  if (charts.vessels) charts.vessels.destroy();
+  charts.vessels = new Chart(el, {
+    type: 'bar',
+    data: {
+      labels: OPS_EXTRA.vessels.map(v => v.name),
+      datasets: [
+        { label: 'Швартовка', data: OPS_EXTRA.vessels.map(v => v.moor), backgroundColor: '#64748b' },
+        { label: 'Топливо (MGO)', data: OPS_EXTRA.vessels.map(v => v.fuel), backgroundColor: '#f59e0b' },
+        { label: 'Вода (FW)', data: OPS_EXTRA.vessels.map(v => v.water), backgroundColor: '#06b6d4' },
+        { label: 'Люди', data: OPS_EXTRA.vessels.map(v => v.pax), backgroundColor: '#0284c7' },
+        { label: 'Груз', data: OPS_EXTRA.vessels.map(v => v.cargo), backgroundColor: '#10b981' }
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { stacked: true, beginAtZero: true, grid: { color: '#e2e8f0' } },
+        y: { stacked: true, grid: { display: false } }
+      },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+    }
+  });
+}
+
+function renderSourceTables() {
+  const mgoTb = document.getElementById('mgoSrcTableBody');
+  if (mgoTb && !mgoTb.dataset.ready) {
+    const mgoTot = OPS_EXTRA.mgoSources.reduce((s, r) => s + r.tons, 0);
+    mgoTb.innerHTML = OPS_EXTRA.mgoSources.map(r => `<tr>
+      <td class="px-3 py-1.5 font-medium text-slate-800">${r.label}</td>
+      <td class="px-2 py-1.5 text-right text-slate-600">${r.count}</td>
+      <td class="px-2 py-1.5 text-right font-semibold text-[#0f2942]">${fmtRuNum(r.tons, 1)}</td>
+      <td class="px-2 py-1.5 text-right text-slate-500">${fmtRuNum(r.tons * 100 / mgoTot, 1)}%</td>
+    </tr>`).join('');
+    mgoTb.dataset.ready = '1';
+  }
+  const fwTb = document.getElementById('fwSrcTableBody');
+  if (fwTb && !fwTb.dataset.ready) {
+    const fwTot = OPS_EXTRA.fwSources.reduce((s, r) => s + r.tons, 0);
+    fwTb.innerHTML = OPS_EXTRA.fwSources.map(r => `<tr>
+      <td class="px-3 py-1.5 font-medium text-slate-800">${r.label}</td>
+      <td class="px-2 py-1.5 text-right text-slate-600">${r.count}</td>
+      <td class="px-2 py-1.5 text-right font-semibold text-[#0f2942]">${r.tons.toLocaleString('ru-RU')}</td>
+      <td class="px-2 py-1.5 text-right text-slate-500">${fmtRuNum(r.tons * 100 / fwTot, 1)}%</td>
+    </tr>`).join('');
+    fwTb.dataset.ready = '1';
+  }
+  const mgoS = document.getElementById('mgoShipSamplesList');
+  if (mgoS && !mgoS.dataset.ready) {
+    mgoS.innerHTML = OPS_EXTRA.mgoShipSamples.map(s => `<div class="bg-white border border-amber-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-mono text-[11px]">${s}</div>`).join('');
+    mgoS.dataset.ready = '1';
+  }
+  const fwS = document.getElementById('fwShipSamplesList');
+  if (fwS && !fwS.dataset.ready) {
+    fwS.innerHTML = OPS_EXTRA.fwShipSamples.map(s => `<div class="bg-white border border-cyan-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-mono text-[11px]">${s}</div>`).join('');
+    fwS.dataset.ready = '1';
+  }
+}
+
+function buildSourceCharts() {
+  const mgoEl = document.getElementById('chartMgoSources');
+  if (mgoEl) {
+    if (charts.mgoSrc) charts.mgoSrc.destroy();
+    charts.mgoSrc = new Chart(mgoEl, {
+      type: 'doughnut',
+      data: {
+        labels: OPS_EXTRA.mgoSources.map(r => r.label),
+        datasets: [{
+          data: OPS_EXTRA.mgoSources.map(r => r.tons),
+          backgroundColor: ['#0f2942', '#f59e0b', '#fbbf24', '#94a3b8', '#0284c7', '#64748b']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } } }
+      }
+    });
+  }
+  const fwEl = document.getElementById('chartFwSources');
+  if (fwEl) {
+    if (charts.fwSrc) charts.fwSrc.destroy();
+    charts.fwSrc = new Chart(fwEl, {
+      type: 'doughnut',
+      data: {
+        labels: OPS_EXTRA.fwSources.map(r => r.label),
+        datasets: [{
+          data: OPS_EXTRA.fwSources.map(r => r.tons),
+          backgroundColor: ['#0e7490', '#94a3b8', '#06b6d4', '#0284c7', '#22d3ee', '#f59e0b', '#64748b', '#10b981']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } } }
+      }
+    });
+  }
+}
+
+function renderFuelEffTable() {
+  const tb = document.getElementById('fuelEffTableBody');
+  if (!tb || tb.dataset.ready) return;
+  tb.innerHTML = OPS_EXTRA.fuelEff.map(r => `<tr class="hover:bg-slate-50">
+    <td class="px-3 py-1.5 font-bold text-[#0f2942]">${r.year}</td>
+    <td class="px-2 py-1.5 text-right text-slate-600">${r.activeDays}</td>
+    <td class="px-2 py-1.5 text-right font-semibold text-amber-700">${fmtRuNum(r.activePd, 2)}</td>
+    <td class="px-2 py-1.5 text-right text-slate-700">${fmtRuNum(r.normalPd, 2)}</td>
+    <td class="px-2 py-1.5 text-right font-semibold ${r.per100 < 15 ? 'text-emerald-700' : 'text-slate-700'}">${fmtRuNum(r.per100, 2)}</td>
+  </tr>`).join('');
+  tb.dataset.ready = '1';
+}
+
+function buildGeoWeatherCharts() {
+  const pEl = document.getElementById('chartPositions');
+  if (pEl) {
+    if (charts.positions) charts.positions.destroy();
+    charts.positions = new Chart(pEl, {
+      type: 'bar',
+      data: {
+        labels: OPS_EXTRA.positions.map(p => p.label),
+        datasets: [{ label: 'Суток', data: OPS_EXTRA.positions.map(p => p.days), backgroundColor: '#0284c7', borderRadius: 4 }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, grid: { color: '#e2e8f0' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      }
+    });
+  }
+  const fEl = document.getElementById('chartFuelEff');
+  if (fEl) {
+    if (charts.fuelEff) charts.fuelEff.destroy();
+    charts.fuelEff = new Chart(fEl, {
+      type: 'bar',
+      data: {
+        labels: OPS_EXTRA.fuelEff.map(r => r.year),
+        datasets: [
+          { label: 'FROG-дни', data: OPS_EXTRA.fuelEff.map(r => r.activePd), backgroundColor: '#f59e0b', borderRadius: 3 },
+          { label: 'Обычные дни', data: OPS_EXTRA.fuelEff.map(r => r.normalPd), backgroundColor: '#0284c7', borderRadius: 3 },
+          { label: 'Док / низкий', data: OPS_EXTRA.fuelEff.map(r => r.lowPd), backgroundColor: '#94a3b8', borderRadius: 3 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } },
+        scales: { y: { beginAtZero: true, title: { display: true, text: 'т/сут', font: { size: 10 } } }, x: { grid: { display: false } } }
+      }
+    });
+  }
+  const wEl = document.getElementById('chartWeather');
+  if (wEl) {
+    if (charts.weather) charts.weather.destroy();
+    charts.weather = new Chart(wEl, {
+      type: 'bar',
+      data: {
+        labels: OPS_EXTRA.weather.map(w => w.year),
+        datasets: [
+          { label: 'Лёд (дн.)', data: OPS_EXTRA.weather.map(w => w.ice), backgroundColor: '#38bdf8', borderRadius: 3 },
+          { label: 'Шторм (дн.)', data: OPS_EXTRA.weather.map(w => w.storm), backgroundColor: '#ef4444', borderRadius: 3 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } },
+        scales: { y: { beginAtZero: true }, x: { grid: { display: false } } }
+      }
+    });
+  }
+}
+
+document.querySelectorAll('.src-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.getAttribute('data-src-tab');
+    document.querySelectorAll('.src-tab-btn').forEach(b => {
+      const act = b === btn;
+      b.className = 'src-tab-btn px-3 py-1.5 text-xs font-semibold rounded-md transition ' +
+        (act ? 'bg-white text-[#0f2942] shadow-sm' : 'text-slate-600 hover:text-[#0f2942]');
+    });
+    document.getElementById('srcOverviewPane').classList.toggle('hidden', tab !== 'overview');
+    document.getElementById('srcMgoSamplesPane').classList.toggle('hidden', tab !== 'mgo_samples');
+    document.getElementById('srcFwSamplesPane').classList.toggle('hidden', tab !== 'fw_samples');
+  });
+});
+
 function initChartsForSlide(idx) {
   if (idx === 1) { buildPaxYearChart(); buildPaxPieChart(); }
   else if (idx === 2) { buildTopDaysChart(); }
   else if (idx === 3) { buildMgoChart(); buildDistChart(); }
   else if (idx === 4) { buildFwChart(); }
   else if (idx === 5) { buildMonthlyChart(); }
+  else if (idx === 7) { renderVesselsTable(); buildVesselsChart(); }
+  else if (idx === 8) { renderSourceTables(); buildSourceCharts(); }
+  else if (idx === 9) { renderFuelEffTable(); buildGeoWeatherCharts(); }
 }
 
 // Toggle buttons
